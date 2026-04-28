@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Criteria and Mechanisms for Selecting Academic Leaders – ACU</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+<style>
+  :root {
+    --navy:   #0d1f3c;
+    --gold:   #b8860b;
+    --gold-lt:#d4a843;
+    --cream:  #faf7f2;
+    --ink:    #1a1a1a;
+    --mid:    #4a4a4a;
+    --rule:   #c8b880;
+    --shadow: rgba(13,31,60,.15);
+    --page-w: 794px;
+    --margin: 64px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #d0ccc4;
+    font-family: 'EB Garamond', Georgia, serif;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding: 40px 20px 60px;
+    min-height: 100vh;
+  }
+
+  /* ── NAV BAR ── */
+  .doc-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    max-width: var(--page-w);
+    background: var(--navy);
+    border-bottom: 3px solid var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 4px 16px var(--shadow);
+  }
+  .doc-nav span { color: #aab5c8; font-family: 'Source Sans 3', sans-serif; font-size: 12px; margin-right: 4px; }
+  .doc-nav button {
+    background: transparent;
+    border: 1px solid rgba(200,184,128,.35);
+    color: var(--gold-lt);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 12px;
+    padding: 4px 13px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .doc-nav button:hover, .doc-nav button.active {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+  }
+
+  /* ── PAGE ── */
+  .page {
+    width: var(--page-w);
+    min-height: 1123px;
+    background: var(--cream);
+    box-shadow: 0 8px 40px var(--shadow);
+    position: relative;
+    display: none;
+    flex-direction: column;
+    border: 1px solid #b5b0a8;
+  }
+  .page.visible { display: flex; }
+
+  /* watermark */
+  .page::before {
+    content: "ACU";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 220px;
+    font-weight: 700;
+    color: rgba(13,31,60,.035);
+    pointer-events: none;
+    letter-spacing: .1em;
+    z-index: 0;
+  }
+
+  .page-inner {
+    position: relative;
+    z-index: 1;
+    padding: var(--margin);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── HEADER BAND ── */
+  .page-header {
+    border-bottom: 2px solid var(--navy);
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .page-header img {
+    height: 72px;
+    width: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .header-text { flex: 1; }
+  .univ-name {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: .18em;
+    color: var(--navy);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .faculty-name {
+    font-family: 'Cinzel', serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: .06em;
+  }
+
+  /* ── COVER PAGE ── */
+  .cover-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0;
+  }
+  .cover-ornament {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 28px;
+  }
+  .cover-title {
+    font-family: 'Cinzel', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.35;
+    max-width: 480px;
+    margin: 0 auto 10px;
+    letter-spacing: .02em;
+  }
+  .cover-subtitle {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13px;
+    color: var(--mid);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+  .cover-divider {
+    width: 120px;
+    height: 1px;
+    background: var(--rule);
+    margin: 0 auto 36px;
+  }
+  .cover-meta {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 2;
+  }
+  .cover-meta strong { color: var(--navy); font-weight: 600; }
+
+  /* ── SECTION HEADING ── */
+  .doc-title {
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+    border-left: 4px solid var(--gold);
+    padding-left: 14px;
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+  .doc-subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: .05em;
+    margin: 22px 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .doc-sub3 {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--navy);
+    margin: 16px 0 8px;
+  }
+
+  /* ── BODY TEXT ── */
+  p {
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .lead {
+    font-size: 14px;
+    color: var(--mid);
+    font-style: italic;
+    margin-bottom: 18px;
+    line-height: 1.9;
+  }
+
+  /* ── LISTS ── */
+  ul, ol {
+    padding-left: 20px;
+    margin-bottom: 12px;
+  }
+  li {
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  ul li::marker { color: var(--gold); }
+  ol li::marker { color: var(--navy); font-weight: 600; }
+
+  /* ── CRITERIA BADGE LIST ── */
+  .criteria-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 16px;
+  }
+  .badge {
+    background: var(--navy);
+    color: #e8dfc8;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 11.5px;
+    padding: 5px 12px;
+    border-radius: 2px;
+    border-left: 3px solid var(--gold);
+    line-height: 1.3;
+  }
+
+  /* ── INFO BOX ── */
+  .info-box {
+    background: rgba(13,31,60,.04);
+    border: 1px solid rgba(13,31,60,.12);
+    border-left: 4px solid var(--navy);
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-radius: 0 3px 3px 0;
+  }
+  .info-box p { margin-bottom: 0; font-size: 13px; }
+  .info-box p + p { margin-top: 6px; }
+
+  /* ── MECHANISM BOX ── */
+  .mech-box {
+    background: linear-gradient(135deg, rgba(184,134,11,.06) 0%, rgba(13,31,60,.04) 100%);
+    border: 1px solid rgba(184,134,11,.3);
+    border-radius: 3px;
+    padding: 14px 18px;
+    margin: 10px 0;
+  }
+  .mech-box ul { margin-bottom: 0; }
+
+  /* ── POSITIONS TABLE ── */
+  .pos-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13px;
+  }
+  .pos-table th {
+    background: var(--navy);
+    color: var(--gold-lt);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 9px 14px;
+    text-align: left;
+  }
+  .pos-table td {
+    padding: 8px 14px;
+    border-bottom: 1px solid #ddd8cd;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  .pos-table tr:nth-child(even) td { background: rgba(13,31,60,.025); }
+  .pos-table tr:hover td { background: rgba(184,134,11,.05); }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    border-top: 1px solid var(--rule);
+    margin-top: auto;
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-left {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 10px;
+    color: #999;
+    letter-spacing: .08em;
+  }
+  .page-num {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: .1em;
+  }
+
+  /* ── NOTE BOX ── */
+  .note-box {
+    margin-top: auto;
+    background: var(--navy);
+    color: #c8d8e8;
+    padding: 14px 20px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+    border-radius: 2px;
+  }
+  .note-box strong { color: var(--gold-lt); }
+
+  /* ── ROLE CARD ── */
+  .role-card {
+    border: 1px solid #d4cfc5;
+    border-top: 3px solid var(--navy);
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  }
+  .role-card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+    letter-spacing: .04em;
+  }
+  .role-card ul { margin-bottom: 0; }
+
+  /* print */
+  @media print {
+    body { background: white; padding: 0; gap: 0; }
+    .doc-nav { display: none; }
+    .page { display: flex !important; box-shadow: none; border: none; page-break-after: always; }
+    .page::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="doc-nav">
+  <span>Pages:</span>
+  <button class="active" onclick="showPage(0,this)">Cover</button>
+  <button onclick="showPage(1,this)">Objectives</button>
+  <button onclick="showPage(2,this)">Dean</button>
+  <button onclick="showPage(3,this)">Vice Deans</button>
+  <button onclick="showPage(4,this)">Departments &amp; Units</button>
+  <button onclick="showPage(5,this)">Final Note</button>
+</nav>
+
+<!-- ═══════════════ PAGE 0 – COVER ═══════════════ -->
+<article class="page visible" id="p0">
+  <div class="page-inner">
+    <header class="page-header">
+      <img src="https://th.bing.com/th/id/R.575e60613a330926c1661a23e2063877?rik=65%2fZt1ueRDwmkw&riu=http%3a%2f%2fwww.halawanymusic.net%2fmedia%2f1405%2facu.png%3fanchor%3dcenter%26mode%3dcrop%26width%3d550%26height%3d360%26rnd%3d132689908380000000&ehk=r47PrRMYgVyqJZ%2f44j8jrJ82XWXA5M2EQ8mXS%2flPL44%3d&risl=&pid=ImgRaw&r=0" alt="ACU Logo" onerror="this.style.display='none'"/>
+      <div class="header-text">
+        <div class="univ-name">Ahram Canadian University</div>
+        <div class="faculty-name">Faculty of Computer Science &amp; Information Technology</div>
+      </div>
+    </header>
+
+    <div class="cover-body">
+      <div class="cover-ornament"></div>
+      <h1 class="cover-title">Criteria and Mechanisms for Selecting Academic Leaders</h1>
+      <p class="cover-subtitle">Official Policy Document</p>
+      <div class="cover-divider"></div>
+      <div class="cover-meta">
+        <strong>Faculty:</strong> Computer Science and Information Technology<br/>
+        <strong>Institution:</strong> Ahram Canadian University<br/>
+        <strong>Document Type:</strong> Academic Governance Policy<br/>
+        <strong>Classification:</strong> Internal Official Document
+      </div>
+      <div style="margin-top:48px; width:180px; height:1px; background:var(--rule);"></div>
+      <div style="margin-top:14px; font-family:'Source Sans 3',sans-serif; font-size:11px; color:#aaa; letter-spacing:.1em; text-transform:uppercase;">Faculty Administration</div>
+    </div>
+
+    <footer class="page-footer">
+      <span class="footer-left">AHRAM CANADIAN UNIVERSITY — CONFIDENTIAL</span>
+      <span class="page-num">— i —</span>
+    </footer>
+  </div>
+</article>
+
+<!-- ═══════════════ PAGE 1 – OBJECTIVES & POSITIONS ═══════════════ -->
+<article class="page" id="p1">
+  <div class="page-inner">
+    <header class="page-header">
+      <img src="https://th.bing.com/th/id/R.575e60613a330926c1661a23e2063877?rik=65%2fZt1ueRDwmkw&riu=http%3a%2f%2fwww.halawanymusic.net%2fmedia%2f1405%2facu.png%3fanchor%3dcenter%26mode%3dcrop%26width%3d550%26height%3d360%26rnd%3d132689908380000000&ehk=r47PrRMYgVyqJZ%2f44j8jrJ82XWXA5M2EQ8mXS%2flPL44%3d&risl=&pid=ImgRaw&r=0" alt="ACU Logo" onerror="this.style.display='none'"/>
+      <div class="header-text">
+        <div class="univ-name">Ahram Canadian University</div>
+        <div class="faculty-name">Faculty of Computer Science &amp; Information Technology</div>
+      </div>
+    </header>
+
+    <h2 class="doc-title">Objective</h2>
+    <p class="lead">The process of establishing criteria for selecting academic leaders aims to ensure accuracy in leadership selection, thereby achieving continuous and sustainable development.</p>
+
+    <div class="info-box">
+      <p><strong>A.</strong> This contributes to enhancing the efficiency and effectiveness of institutional performance, improving the quality of teaching and learning outcomes, and strengthening the institution's ability to serve the community.</p>
+      <p><strong>B.</strong> Developing methods to attract distinguished academic and administrative talents and enhancing their skills.</p>
+    </div>
+
+    <div class="doc-subtitle">First: Establishing Criteria for Selecting Academic Leaders</div>
+    <div class="doc-sub3">1. Identification of Academic Leadership Positions</div>
+
+    <p>Before defining the selection and appointment criteria, the roles and responsibilities of each academic leadership position must be clearly specified. This document outlines both responsibilities and selection mechanisms.</p>
+
+    <table class="pos-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Leadership Position</th>
+          <th>Category</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Dean of the Faculty</td><td>Senior Leadership</td></tr>
+        <tr><td>2</td><td>Vice Deans</td><td>Senior Leadership</td></tr>
+        <tr><td>3</td><td>Heads of Academic Departments</td><td>Academic Management</td></tr>
+        <tr><td>4</td><td>Director of the Quality Assurance Unit</td><td>Quality &amp; Accreditation</td></tr>
+        <tr><td>5</td><td>Director of the Research &amp; Consultancy Center</td><td>Special Unit</td></tr>
+        <tr><td>6</td><td>Academic Coordinators</td><td>Specialization-Based</td></tr>
+      </tbody>
+    </table>
+
+    <footer class="page-footer">
+      <span class="footer-left">AHRAM CANADIAN UNIVERSITY — ACADEMIC GOVERNANCE</span>
+      <span class="page-num">— 1 —</span>
+    </footer>
+  </div>
+</article>
+
+<!-- ═══════════════ PAGE 2 – DEAN ═══════════════ -->
+<article class="page" id="p2">
+  <div class="page-inner">
+    <header class="page-header">
+      <img src="https://th.bing.com/th/id/R.575e60613a330926c1661a23e2063877?rik=65%2fZt1ueRDwmkw&riu=http%3a%2f%2fwww.halawanymusic.net%2fmedia%2f1405%2facu.png%3fanchor%3dcenter%26mode%3dcrop%26width%3d550%26height%3d360%26rnd%3d132689908380000000&ehk=r47PrRMYgVyqJZ%2f44j8jrJ82XWXA5M2EQ8mXS%2flPL44%3d&risl=&pid=ImgRaw&r=0" alt="ACU Logo" onerror="this.style.display='none'"/>
+      <div class="header-text">
+        <div class="univ-name">Ahram Canadian University</div>
+        <div class="faculty-name">Faculty of Computer Science &amp; Information Technology</div>
+      </div>
+    </header>
+
+    <h2 class="doc-title">1. Dean of the Faculty</h2>
+    <p style="font-family:'Source Sans 3',sans-serif;font-size:11px;color:#888;font-style:italic;margin-bottom:16px;">According to the Universities Regulation Law and Ahram Canadian University Bylaws</p>
+
+    <div class="doc-subtitle">First: Duties and Responsibilities</div>
+
+    <div class="info-box">
+      <p><strong>A.</strong> The Dean is responsible for setting plans to achieve the faculty's strategic vision and managing its academic, administrative, and financial affairs within the framework of university and faculty policies, laws, and regulations to ensure smooth operations.</p>
+    </div>
+
+    <p><strong>B.</strong> The Dean establishes executive policies across all departments to achieve:</p>
+    <ul>
+      <li>Regular functioning of the educational process</li>
+      <li>Coordination between technical and administrative units</li>
+      <li>Supervision of administrative staff</li>
+      <li>Provision of faculty needs (teaching staff, technicians, support staff, and equipment)</li>
+    </ul>
+
+    <ul>
+      <li><strong>C.</strong> Implementation of Faculty Council decisions and reporting to the University President within eight days of issuance.</li>
+      <li><strong>D.</strong> Submission of periodic reports to the University President, including achievements, future plans, challenges, strengths, and recommendations.</li>
+      <li><strong>E.</strong> Supervision of all executive procedures, including academic plans, inter-department coordination, staffing needs, examination processes, staff performance, and annual comprehensive reporting.</li>
+    </ul>
+
+    <div class="doc-subtitle">Second: Selection Criteria</div>
+    <div class="criteria-grid">
+      <span class="badge">Egyptian Nationality</span>
+      <span class="badge">PhD + Professor Rank</span>
+      <span class="badge">Strategic Planning</span>
+      <span class="badge">Quality Assurance Participation</span>
+      <span class="badge">Student Activities</span>
+      <span class="badge">Conference Participation</span>
+      <span class="badge">Program Specification</span>
+      <span class="badge">Faculty Committees</span>
+      <span class="badge">Community Service</span>
+      <span class="badge">Leadership &amp; Decision-Making</span>
+      <span class="badge">Communication Skills</span>
+      <span class="badge">Time Management</span>
+      <span class="badge">Integrity &amp; Transparency</span>
+      <span class="badge">No Prior Penalties</span>
+      <span class="badge">Strong Interpersonal Skills</span>
+    </div>
+
+    <div class="doc-subtitle">Third: Selection &amp; Appointment Mechanism</div>
+    <div class="mech-box">
+      <ul>
+        <li>The Chairman of the Board of Trustees appoints the Dean for a <strong>renewable two-year term</strong> upon the recommendation of the University President.</li>
+        <li>The Dean must hold the academic title of <strong>Professor</strong>.</li>
+        <li>The Dean is responsible for managing faculty affairs and chairing the Faculty Council.</li>
+      </ul>
+    </div>
+
+    <footer class="page-footer">
+      <span class="footer-left">AHRAM CANADIAN UNIVERSITY — ACADEMIC GOVERNANCE</span>
+      <span class="page-num">— 2 —</span>
+    </footer>
+  </div>
+</article>
+
+<!-- ═══════════════ PAGE 3 – VICE DEANS ═══════════════ -->
+<article class="page" id="p3">
+  <div class="page-inner">
+    <header class="page-header">
+      <img src="https://th.bing.com/th/id/R.575e60613a330926c1661a23e2063877?rik=65%2fZt1ueRDwmkw&riu=http%3a%2f%2fwww.halawanymusic.net%2fmedia%2f1405%2facu.png%3fanchor%3dcenter%26mode%3dcrop%26width%3d550%26height%3d360%26rnd%3d132689908380000000&ehk=r47PrRMYgVyqJZ%2f44j8jrJ82XWXA5M2EQ8mXS%2flPL44%3d&risl=&pid=ImgRaw&r=0" alt="ACU Logo" onerror="this.style.display='none'"/>
+      <div class="header-text">
+        <div class="univ-name">Ahram Canadian University</div>
+        <div class="faculty-name">Faculty of Computer Science &amp; Information Technology</div>
+      </div>
+    </header>
+
+    <h2 class="doc-title">2. Vice Deans</h2>
+
+    <div class="role-card">
+      <div class="role-card-title">A. Vice Dean for Education and Student Affairs</div>
+      <ul>
+        <li>Developing student-related plans (educational, social, cultural, and sports)</li>
+        <li>Submitting periodic reports on academic progress and student activities</li>
+        <li>Supervising training programs and student affairs</li>
+        <li>Monitoring educational processes and student services</li>
+      </ul>
+    </div>
+
+    <div class="role-card">
+      <div class="role-card-title">B. Vice Dean for Graduate Studies and Research</div>
+      <ul>
+        <li>Developing plans for postgraduate studies and research</li>
+        <li>Encouraging scientific research and publication</li>
+        <li>Supervising conferences and library development</li>
+        <li>Preparing annual reports on research activities and outputs</li>
+      </ul>
+    </div>
+
+    <div class="role-card">
+      <div class="role-card-title">C. Vice Dean for Community Service and Environmental Development</div>
+      <ul>
+        <li>Developing strategies for community engagement and environmental awareness</li>
+        <li>Strengthening links between the university and society</li>
+        <li>Managing special units and ensuring quality services</li>
+        <li>Organizing awareness campaigns and conferences</li>
+      </ul>
+    </div>
+
+    <div class="doc-subtitle">Selection Criteria</div>
+    <div class="criteria-grid">
+      <span class="badge">Egyptian Nationality</span>
+      <span class="badge">PhD Degree</span>
+      <span class="badge">≥ Associate Professor</span>
+      <span class="badge">Strategic Planning</span>
+      <span class="badge">Academic &amp; Student Activities</span>
+      <span class="badge">Research Contributions</span>
+      <span class="badge">Leadership Skills</span>
+      <span class="badge">Communication &amp; Teamwork</span>
+      <span class="badge">Time Management</span>
+      <span class="badge">Problem-Solving</span>
+      <span class="badge">Integrity &amp; Professional Ethics</span>
+    </div>
+
+    <div class="doc-subtitle">Selection Mechanism</div>
+    <div class="mech-box">
+      <ul>
+        <li>Vice Deans are appointed by the <strong>University President</strong> based on the Dean's nomination.</li>
+        <li>Appointment duration: <strong>Two years (renewable)</strong>.</li>
+        <li>Approved by the <strong>Board of Trustees</strong>.</li>
+      </ul>
+    </div>
+
+    <footer class="page-footer">
+      <span class="footer-left">AHRAM CANADIAN UNIVERSITY — ACADEMIC GOVERNANCE</span>
+      <span class="page-num">— 3 —</span>
+    </footer>
+  </div>
+</article>
+
+<!-- ═══════════════ PAGE 4 – DEPARTMENTS & UNITS ═══════════════ -->
+<article class="page" id="p4">
+  <div class="page-inner">
+    <header class="page-header">
+      <img src="https://th.bing.com/th/id/R.575e60613a330926c1661a23e2063877?rik=65%2fZt1ueRDwmkw&riu=http%3a%2f%2fwww.halawanymusic.net%2fmedia%2f1405%2facu.png%3fanchor%3dcenter%26mode%3dcrop%26width%3d550%26height%3d360%26rnd%3d132689908380000000&ehk=r47PrRMYgVyqJZ%2f44j8jrJ82XWXA5M2EQ8mXS%2flPL44%3d&risl=&pid=ImgRaw&r=0" alt="ACU Logo" onerror="this.style.display='none'"/>
+      <div class="header-text">
+        <div class="univ-name">Ahram Canadian University</div>
+        <div class="faculty-name">Faculty of Computer Science &amp; Information Technology</div>
+      </div>
+    </header>
+
+    <h2 class="doc-title">3. Heads of Academic Departments</h2>
+
+    <div class="mech-box" style="margin-bottom:14px;">
+      <ul>
+        <li>Appointed from among professors by the <strong>University President</strong> upon the Dean's recommendation.</li>
+        <li>Term: <strong>One year (renewable)</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="doc-sub3">Responsibilities</div>
+    <ul>
+      <li>Managing academic and administrative affairs of the department</li>
+      <li>Submitting periodic reports to the Dean</li>
+      <li>Ensuring implementation of academic policies</li>
+    </ul>
+
+    <div class="doc-sub3">Required Documents for Nomination</div>
+    <div class="info-box">
+      <p>Curriculum Vitae including: academic career and research output, publications (local and international), awards and training courses, academic missions and conferences, participation in quality assurance and student activities, and a proposed development plan for the department or faculty.</p>
+    </div>
+
+    <div class="doc-subtitle">4. Director of Quality Assurance Unit</div>
+    <div class="doc-sub3">Responsibilities</div>
+    <ul>
+      <li>Coordinating between departments and the university quality center</li>
+      <li>Supervising quality systems and evaluation processes</li>
+      <li>Monitoring performance and preparing reports</li>
+      <li>Promoting quality culture within the faculty</li>
+    </ul>
+    <div class="doc-sub3">Selection Criteria</div>
+    <div class="criteria-grid">
+      <span class="badge">Faculty Member</span>
+      <span class="badge">Foreign Language Proficiency</span>
+      <span class="badge">Accreditation Standards Knowledge</span>
+      <span class="badge">Quality Assurance Experience</span>
+    </div>
+
+    <div class="doc-subtitle">5. Director of Research &amp; Consultancy Center</div>
+    <div class="doc-sub3">Selection Criteria</div>
+    <div class="criteria-grid">
+      <span class="badge">Research Unit Management</span>
+      <span class="badge">Strong Research Record</span>
+      <span class="badge">Funding &amp; Partnership Ability</span>
+      <span class="badge">Leadership &amp; Communication</span>
+    </div>
+    <div class="doc-sub3">Responsibilities</div>
+    <ul>
+      <li>Managing the center</li>
+      <li>Coordinating with funding bodies</li>
+      <li>Supporting research and development projects</li>
+    </ul>
+
+    <div class="doc-subtitle">6. Committee Coordinators</div>
+    <div class="criteria-grid">
+      <span class="badge">Faculty Member / Assistant Staff</span>
+      <span class="badge">Technical &amp; Administrative Experience</span>
+      <span class="badge">Problem-Solving Skills</span>
+      <span class="badge">Communication Skills</span>
+      <span class="badge">Works Under Pressure</span>
+    </div>
+
+    <footer class="page-footer">
+      <span class="footer-left">AHRAM CANADIAN UNIVERSITY — ACADEMIC GOVERNANCE</span>
+      <span class="page-num">— 4 —</span>
+    </footer>
+  </div>
+</article>
+
+<!-- ═══════════════ PAGE 5 – FINAL NOTE ═══════════════ -->
+<article class="page" id="p5">
+  <div class="page-inner">
+    <header class="page-header">
+      <img src="https://th.bing.com/th/id/R.575e60613a330926c1661a23e2063877?rik=65%2fZt1ueRDwmkw&riu=http%3a%2f%2fwww.halawanymusic.net%2fmedia%2f1405%2facu.png%3fanchor%3dcenter%26mode%3dcrop%26width%3d550%26height%3d360%26rnd%3d132689908380000000&ehk=r47PrRMYgVyqJZ%2f44j8jrJ82XWXA5M2EQ8mXS%2flPL44%3d&risl=&pid=ImgRaw&r=0" alt="ACU Logo" onerror="this.style.display='none'"/>
+      <div class="header-text">
+        <div class="univ-name">Ahram Canadian University</div>
+        <div class="faculty-name">Faculty of Computer Science &amp; Information Technology</div>
+      </div>
+    </header>
+
+    <h2 class="doc-title">Final Note</h2>
+
+    <div class="note-box">
+      <p style="color:#faf7f2;"><strong>Unit directors and committee coordinators</strong> are appointed with approval from both the Faculty Administration and the University President.</p>
+      <p style="color:#faf7f2; margin-top:8px;"><strong>Official decisions</strong>are issued by the Dean after university approval.</p>
+    </div>
+
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:18px; padding: 40px 0;">
+      <div style="width:80px; height:1px; background:var(--rule);"></div>
+      <p style="font-family:'Cinzel',serif; font-size:13px; color:var(--navy); letter-spacing:.08em;">Document Summary</p>
+      <div style="width:80px; height:1px; background:var(--rule);"></div>
+
+      <table class="pos-table" style="max-width:500px; text-align:left;">
+        <thead>
+          <tr><th>Position</th><th>Appointing Authority</th><th>Term</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Dean</td><td>Board of Trustees Chairman</td><td>2 yrs (renewable)</td></tr>
+          <tr><td>Vice Deans</td><td>University President</td><td>2 yrs (renewable)</td></tr>
+          <tr><td>Dept. Heads</td><td>University President</td><td>1 yr (renewable)</td></tr>
+          <tr><td>QA Director</td><td>Dean (Univ. approval)</td><td>As determined</td></tr>
+          <tr><td>Research Director</td><td>Dean (Univ. approval)</td><td>As determined</td></tr>
+          <tr><td>Coordinators</td><td>Dean (Univ. approval)</td><td>As determined</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="text-align:center; padding: 20px 0 10px;">
+      <div style="width:120px; height:1px; background:var(--rule); margin:0 auto 14px;"></div>
+      <p style="font-family:'Source Sans 3',sans-serif; font-size:11px; color:#aaa; letter-spacing:.12em; text-transform:uppercase;">Faculty of Computer Science &amp; Information Technology</p>
+      <p style="font-family:'Source Sans 3',sans-serif; font-size:11px; color:#aaa; letter-spacing:.12em;">Ahram Canadian University</p>
+    </div>
+
+    <footer class="page-footer">
+      <span class="footer-left">AHRAM CANADIAN UNIVERSITY — ACADEMIC GOVERNANCE</span>
+      <span class="page-num">— 5 —</span>
+    </footer>
+  </div>
+</article>
+
+<script>
+  function showPage(idx, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('visible'));
+    document.querySelectorAll('.doc-nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById('p' + idx).classList.add('visible');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
